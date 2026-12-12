@@ -4,7 +4,7 @@ Contributors: joscha82
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,9 @@ und lässt sich dort bzw. im Site-Editor an einer Stelle ändern.
    einfügen und unter "Einstellungen > Lesen" als statische Startseite festlegen.
 
 == Changelog ==
+
+= 1.1.1 =
+* Autor-Angabe auf "Joscha Arenz" gesetzt, Author URI auf das GitHub-Profil.
 
 = 1.1.0 =
 * Theme ortsneutral gemacht: alle festen "Dienheim"-Bezüge entfernt bzw. als Platzhalter oder über die Website-Identität konfigurierbar – nutzbar für beliebige SPD-Ortsvereine. Positionen-Muster mit generischen Platzhaltern.
