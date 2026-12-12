@@ -1,40 +1,61 @@
 name: Release Theme-ZIP
 
-# Baut bei jedem Versions-Tag (z. B. v1.0.0) eine installierbare
-# WordPress-ZIP und haengt sie an ein GitHub-Release.
+# Legt automatisch ein Release an, sobald auf main eine neue Theme-Version
+# (Version-Header in spd-ortsverein/style.css) gepusht wird. Das von hier
+# erzeugte Release-ZIP ist die Quelle fuer die Theme-Updates in WordPress.
 
 on:
   push:
-    tags:
-      - 'v*'
-  workflow_dispatch:        # erlaubt manuelles Ausloesen im Actions-Tab
+    branches: [ main ]
+    paths:
+      - 'spd-ortsverein/**'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
 
 permissions:
-  contents: write           # noetig, um ein Release zu erstellen
+  contents: write
 
 jobs:
-  build:
+  release:
     runs-on: ubuntu-latest
     steps:
       - name: Repo auschecken
         uses: actions/checkout@v4
 
-      - name: Versionsnummer ermitteln
-        id: ver
-        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+      - name: Theme-Version lesen
+        id: v
+        run: |
+          VER=$(grep -m1 -oP '^Version:\s*\K[0-9][0-9.]*' spd-ortsverein/style.css)
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "Theme-Version: $VER"
+
+      - name: Pruefen, ob Release schon existiert
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ steps.v.outputs.version }}" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Release v${{ steps.v.outputs.version }} existiert bereits – nichts zu tun."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Theme-ZIP bauen
+        if: steps.check.outputs.exists == 'false'
         run: |
           mkdir -p dist
-          # Die ZIP enthaelt den Ordner "spd-ortsverein/" auf oberster Ebene,
-          # genau so erwartet es WordPress beim Hochladen.
-          zip -r "dist/spd-ortsverein-${GITHUB_REF_NAME}.zip" spd-ortsverein \
+          # Oberster Ordner im ZIP ist "spd-ortsverein/" (= Theme-Slug),
+          # damit WordPress das Theme direkt in place aktualisiert.
+          zip -r "dist/spd-ortsverein-v${{ steps.v.outputs.version }}.zip" spd-ortsverein \
             -x "*.DS_Store" "*/.git/*"
           ls -la dist
 
       - name: Release anlegen und ZIP anhaengen
+        if: steps.check.outputs.exists == 'false'
         uses: softprops/action-gh-release@v2
         with:
-          name: "SPD Ortsverein ${{ github.ref_name }}"
+          tag_name: "v${{ steps.v.outputs.version }}"
+          name: "SPD Ortsverein v${{ steps.v.outputs.version }}"
           files: dist/spd-ortsverein-*.zip
           generate_release_notes: true
