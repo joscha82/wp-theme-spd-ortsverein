@@ -72,10 +72,10 @@ if ( ! defined( 'SPD_OV_GH_REPO' ) ) {
  *
  * @return array|string {version, package, url} oder 'none'.
  */
-function spd_ov_get_latest_release() {
+function spd_ov_get_latest_release( $force = false ) {
     $cache_key = 'spd_ov_latest_release';
     $cached    = get_transient( $cache_key );
-    if ( false !== $cached ) {
+    if ( ! $force && false !== $cached ) {
         return $cached;
     }
 
@@ -91,13 +91,13 @@ function spd_ov_get_latest_release() {
     );
 
     if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
-        set_transient( $cache_key, 'none', 2 * HOUR_IN_SECONDS );
+        set_transient( $cache_key, 'none', 15 * MINUTE_IN_SECONDS );
         return 'none';
     }
 
     $data = json_decode( wp_remote_retrieve_body( $response ), true );
     if ( empty( $data['tag_name'] ) ) {
-        set_transient( $cache_key, 'none', 2 * HOUR_IN_SECONDS );
+        set_transient( $cache_key, 'none', 15 * MINUTE_IN_SECONDS );
         return 'none';
     }
 
@@ -118,7 +118,7 @@ function spd_ov_get_latest_release() {
         'url'     => ! empty( $data['html_url'] ) ? $data['html_url'] : '',
     );
 
-    set_transient( $cache_key, $release, 6 * HOUR_IN_SECONDS );
+    set_transient( $cache_key, $release, HOUR_IN_SECONDS );
     return $release;
 }
 
@@ -127,7 +127,9 @@ add_filter( 'pre_set_site_transient_update_themes', function ( $transient ) {
         return $transient;
     }
 
-    $release = spd_ov_get_latest_release();
+    // Bei "Erneut pruefen" (force-check) den eigenen Cache ueberspringen.
+    $force   = ! empty( $_GET['force-check'] ); // phpcs:ignore WordPress.Security.NonceVerification
+    $release = spd_ov_get_latest_release( $force );
     if ( 'none' === $release || empty( $release['package'] ) ) {
         return $transient;
     }

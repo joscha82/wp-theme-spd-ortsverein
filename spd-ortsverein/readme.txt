@@ -4,7 +4,7 @@ Contributors: joscha82
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,9 @@ und lässt sich dort bzw. im Site-Editor an einer Stelle ändern.
    einfügen und unter "Einstellungen > Lesen" als statische Startseite festlegen.
 
 == Changelog ==
+
+= 1.1.2 =
+* Updater robuster: "Erneut prüfen" holt jetzt immer frisch von GitHub (Cache-Bypass); kürzere Cache-Zeiten.
 
 = 1.1.1 =
 * Autor-Angabe auf "Joscha Arenz" gesetzt, Author URI auf das GitHub-Profil.
