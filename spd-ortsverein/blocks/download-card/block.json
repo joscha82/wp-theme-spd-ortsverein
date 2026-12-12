@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "spd-ortsverein/download-card",
+  "version": "1.0.0",
+  "title": "Download-Karte",
+  "category": "spd-ortsverein",
+  "icon": "download",
+  "description": "Rote Karte mit Titel, Text und Datei-Download – wiederverwendbar für Ortsheft, Flyer, Protokolle usw.",
+  "keywords": ["download", "pdf", "datei", "ortsheft"],
+  "textdomain": "spd-ortsverein",
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": ["wide"],
+    "spacing": { "margin": true }
+  },
+  "attributes": {
+    "tag":         { "type": "string", "default": "Zum Download" },
+    "title":       { "type": "string", "default": "Ortsheft 2022" },
+    "description": { "type": "string", "default": "Lesen Sie unser Ortsheft bequem als PDF – direkt hier auf der Website." },
+    "fileType":    { "type": "string", "default": "PDF" },
+    "fileLabel":   { "type": "string", "default": "Ortsheft 2022 · 16 MB" },
+    "url":         { "type": "string", "default": "" }
+  },
+  "editorScript": "spd-download-card-editor",
+  "render": "file:./render.php"
+}

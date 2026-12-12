@@ -1,0 +1,174 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "740px",
+      "wideSize": "1180px"
+    },
+    "useRootPaddingAwareAlignments": true,
+    "color": {
+      "defaultPalette": false,
+      "custom": true,
+      "palette": [
+        {
+          "slug": "red",
+          "color": "#E3000F",
+          "name": "SPD-Rot"
+        },
+        {
+          "slug": "red-dark",
+          "color": "#A8000B",
+          "name": "Rot dunkel"
+        },
+        {
+          "slug": "red-deep",
+          "color": "#7A0008",
+          "name": "Rot tief"
+        },
+        {
+          "slug": "ink",
+          "color": "#1A1718",
+          "name": "Schwarz"
+        },
+        {
+          "slug": "ink-soft",
+          "color": "#534D4E",
+          "name": "Grau"
+        },
+        {
+          "slug": "paper",
+          "color": "#FCFBF9",
+          "name": "Papierweiß"
+        },
+        {
+          "slug": "sand",
+          "color": "#F3EEE7",
+          "name": "Sand"
+        },
+        {
+          "slug": "white",
+          "color": "#FFFFFF",
+          "name": "Weiß"
+        }
+      ]
+    },
+    "typography": {
+      "fluid": true,
+      "customFontSize": true,
+      "fontFamilies": [
+        {
+          "slug": "open-sans",
+          "name": "Open Sans",
+          "fontFamily": "'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Open Sans",
+              "fontStyle": "normal",
+              "fontWeight": "300 800",
+              "fontStretch": "75% 100%",
+              "src": [ "file:./assets/fonts/open-sans.woff2" ]
+            },
+            {
+              "fontFamily": "Open Sans",
+              "fontStyle": "italic",
+              "fontWeight": "300 800",
+              "fontStretch": "75% 100%",
+              "src": [ "file:./assets/fonts/open-sans-italic.woff2" ]
+            }
+          ]
+        }
+      ],
+      "fontSizes": [
+        {
+          "slug": "small",
+          "size": "0.95rem",
+          "name": "Klein"
+        },
+        {
+          "slug": "medium",
+          "size": "1.12rem",
+          "name": "Normal"
+        },
+        {
+          "slug": "large",
+          "size": "1.5rem",
+          "name": "Groß"
+        },
+        {
+          "slug": "x-large",
+          "size": "2.4rem",
+          "name": "Sehr groß"
+        },
+        {
+          "slug": "huge",
+          "size": "clamp(2.6rem,6vw,4.6rem)",
+          "name": "Hero"
+        }
+      ]
+    },
+    "spacing": {
+      "units": [
+        "px",
+        "rem",
+        "%",
+        "vw"
+      ],
+      "blockGap": true
+    }
+  },
+  "styles": {
+    "spacing": {
+      "padding": {
+        "top": "0px",
+        "bottom": "0px",
+        "left": "20px",
+        "right": "20px"
+      }
+    },
+    "color": {
+      "background": "var(--wp--preset--color--paper)",
+      "text": "var(--wp--preset--color--ink)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--open-sans)",
+      "fontSize": "18px",
+      "lineHeight": "1.65"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--open-sans)",
+          "fontWeight": "700"
+        }
+      },
+      "link": {
+        "color": {
+          "text": "var(--wp--preset--color--red-dark)"
+        }
+      }
+    }
+  },
+  "templateParts": [
+    {
+      "name": "header",
+      "title": "Kopfbereich",
+      "area": "header"
+    },
+    {
+      "name": "footer",
+      "title": "Fußbereich",
+      "area": "footer"
+    }
+  ],
+  "customTemplates": [
+    {
+      "name": "page-fullwidth",
+      "title": "Seite (volle Breite)",
+      "postTypes": [
+        "page"
+      ]
+    }
+  ]
+}

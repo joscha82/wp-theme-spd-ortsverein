@@ -1,0 +1,40 @@
+name: Release Theme-ZIP
+
+# Baut bei jedem Versions-Tag (z. B. v1.0.0) eine installierbare
+# WordPress-ZIP und haengt sie an ein GitHub-Release.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:        # erlaubt manuelles Ausloesen im Actions-Tab
+
+permissions:
+  contents: write           # noetig, um ein Release zu erstellen
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repo auschecken
+        uses: actions/checkout@v4
+
+      - name: Versionsnummer ermitteln
+        id: ver
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Theme-ZIP bauen
+        run: |
+          mkdir -p dist
+          # Die ZIP enthaelt den Ordner "spd-ortsverein/" auf oberster Ebene,
+          # genau so erwartet es WordPress beim Hochladen.
+          zip -r "dist/spd-ortsverein-${GITHUB_REF_NAME}.zip" spd-ortsverein \
+            -x "*.DS_Store" "*/.git/*"
+          ls -la dist
+
+      - name: Release anlegen und ZIP anhaengen
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "SPD Ortsverein ${{ github.ref_name }}"
+          files: dist/spd-ortsverein-*.zip
+          generate_release_notes: true

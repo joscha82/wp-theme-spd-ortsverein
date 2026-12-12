@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "spd-ortsverein/hero-card",
+  "version": "1.0.0",
+  "title": "Hero-Zitatkarte",
+  "category": "spd-ortsverein",
+  "icon": "format-quote",
+  "description": "Rote Zitatkarte mit Unterschrift – wiederverwendbar im ganzen Theme.",
+  "keywords": ["zitat", "hero", "card", "spd"],
+  "textdomain": "spd-ortsverein",
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": ["wide", "full"],
+    "spacing": { "margin": true }
+  },
+  "attributes": {
+    "quote":      { "type": "string", "default": "Politik lebt vom Mitmachen. Wir setzen uns für die Zukunftsthemen und Mitmenschen bei uns vor Ort ein." },
+    "author":     { "type": "string", "default": "Der Vorstand" },
+    "role":       { "type": "string", "default": "SPD-Ortsverein" },
+    "initials":   { "type": "string", "default": "JS" },
+    "showAuthor": { "type": "boolean", "default": true }
+  },
+  "editorScript": "spd-hero-card-editor",
+  "render": "file:./render.php"
+}

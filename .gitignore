@@ -1,0 +1,11 @@
+# Build-Artefakte (werden von der GitHub-Action erzeugt, nicht eingecheckt)
+/dist/
+*.zip
+
+# Betriebssystem / Editor
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+node_modules/
